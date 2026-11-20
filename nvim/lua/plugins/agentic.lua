@@ -20,7 +20,11 @@ return {
         features = { "clipboard", "keychain" },
         -- codex runs every command under sandbox-exec, which macOS refuses to nest
         -- inside safehouse; full access drops that inner sandbox and its approvals
-        env = { INITIAL_AGENT_MODE = "agent-full-access" },
+        env = {
+          INITIAL_AGENT_MODE = "agent-full-access",
+          -- The provider can read ~/.codex, where the standalone binary lives.
+          CODEX_PATH = vim.fn.expand("~/.codex/packages/standalone/current/bin/codex"),
+        },
       }),
       ["opencode-acp"] = sandboxed("opencode", { "acp" }),
       ["cursor-acp"] = sandboxed("cursor-agent", { "acp" }),
