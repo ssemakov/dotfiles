@@ -1,5 +1,6 @@
 .claude
 lazy-lock.json
+.DS_Store
 
 # Machine-specific zsh config (aliases, env, etc.)
 *.local.zsh
