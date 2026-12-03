@@ -117,6 +117,29 @@ require("lazy").setup({
     end,
   },
   {
+    -- Same soft f/t/F/T highlight as the main config (nvim/lua/plugins/flash.lua).
+    -- LazyVim isn't here, so the f/t/F/T keys are flash's char-mode defaults.
+    "folke/flash.nvim",
+    init = function()
+      local function set_hl()
+        local bg = vim.o.background == "light" and "#c5d9f2" or "#3a4a63"
+        vim.api.nvim_set_hl(0, "FlashCharMatch", { bg = bg })
+      end
+      set_hl()
+      vim.api.nvim_create_autocmd("ColorScheme", { callback = set_hl })
+    end,
+    opts = {
+      modes = {
+        char = {
+          highlight = {
+            backdrop = false,
+            groups = { match = "FlashCharMatch", current = "FlashCharMatch", label = "FlashCharMatch" },
+          },
+        },
+      },
+    },
+  },
+  {
     "projekt0n/github-nvim-theme",
     name = "github-theme",
     config = function()
