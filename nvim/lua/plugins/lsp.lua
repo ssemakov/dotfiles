@@ -7,6 +7,7 @@ return {
         -- Harper grammar checker from brew, not mason. Prose only, same filetypes as .vimrc.
         harper_ls = {
           mason = false,
+          cmd = { "/opt/homebrew/bin/harper-ls", "--stdio" },
           filetypes = { "markdown", "text", "rst", "gitcommit", "mail" },
         },
         -- Bump tsserver heap: the wistia monorepo OOMs at vtsls's default
